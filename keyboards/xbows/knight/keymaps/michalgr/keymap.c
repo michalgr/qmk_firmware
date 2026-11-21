@@ -110,3 +110,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_NO,   KC_NO,       KC_NO,             KC_NO,       KC_NO,   KC_NO,         KC_NO,            KC_NO,      KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO
   ),
 };
+
+bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case SFT_ESC:
+            // Immediately select Shift when another key is pressed while held.
+            return true;
+        default:
+            return false;
+    }
+}
+
